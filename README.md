@@ -1,6 +1,6 @@
 # menu-tango -- the Tango launcher
 
-**Version 2026-12-02** (date code `20261202`)
+**Version 2026-12-06** (date code `20261206`)
 
 menu-tango is the **launcher** of the Tango FPGA system for the **Sipeed Tang Console 138K**: the FPGA core the Tango
 firmware loads from the SD card at power-on, as MiSTer loads its menu core. Its picture is the Tango test pattern; over
@@ -11,6 +11,12 @@ The launcher is a core like any other Tango core: it is built on the framework
 [sys-tango](https://github.com/Tango-FPGA/sys-tango), which this repository includes as a git submodule at `sys/`. The
 BL616 firmware that loads it and runs its pages is [firmware-tango](https://github.com/Tango-FPGA/firmware-tango), and
 [console-template-tango](https://github.com/Tango-FPGA/console-template-tango) is the example core.
+
+## Support and news
+
+Support Tango FPGA and get news on the latest updates and core releases at https://www.patreon.com/cw/TangoFPGA
+
+Guides and documentation: the [Tango FPGA wiki](https://github.com/Tango-FPGA/docs-tango/wiki).
 
 ## Contents
 
@@ -32,7 +38,7 @@ BL616 firmware that loads it and runs its pages is [firmware-tango](https://gith
 ## Installing
 
 The launcher bitstream is in this repository's **`releases/`** folder, one file per release named
-`menu_<YYYYMMDD>.bin` (this version: `releases/menu_20261202.bin`). Take the latest (the newest date) and copy it
+`menu_<YYYYMMDD>.bin` (this version's launcher: `releases/menu_20261202.bin`, unchanged since release 20261202). Take the latest (the newest date) and copy it
 to the root of the SD card as **`/menu.bin`**. At power-on the firmware loads `/menu.fs` if the card has one, else
 `/menu.bin`: remove an old `/menu.fs`, or the firmware keeps loading that.
 
@@ -43,8 +49,8 @@ the BL616 stays the PC's USB debugger): power the board from its other USB-C por
 makes it from the Gowin `.fs` with `sys/build_tools/fs2bin.py`. Its menu string (CONF_STR) begins `MENU`, which is how
 the firmware knows it is the launcher, and ends `V,v<yymmdd>`: the build date (`sys/board/console138k/build_core.sh`
 writes it, today's date or `TANGO_BUILD_DATE=<yymmdd>`). System Settings shows it as the menu core's version tag and
-About as `Menu core v<yymmdd>`. The bitstream of release `20261202` was built on `2026-12-02` (`TANGO_BUILD_DATE` = that
-date as `yymmdd`).
+About as `Menu core v<yymmdd>`. The bitstream of release `20261202`, which this version still ships, was built on
+`2026-12-02` (`TANGO_BUILD_DATE` = that date as `yymmdd`).
 
 ## What the launcher core does
 
